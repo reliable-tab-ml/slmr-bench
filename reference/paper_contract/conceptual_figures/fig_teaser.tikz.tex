@@ -1,0 +1,63 @@
+% Figure 1: SLMR-Bench pipeline. Public conceptual source.
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  bx/.style={draw=black!70, rounded corners=1.4pt, line width=0.4pt,
+             align=center, inner xsep=2.5pt, inner ysep=3pt,
+             font=\footnotesize, text width=2.0cm},
+  bxf/.style={bx, draw=blue!55!black, line width=0.5pt},
+  bxs/.style={bx, draw=red!60!black, line width=0.5pt},
+  lane/.style={font=\scriptsize\bfseries, align=center},
+  ar/.style={-{Latex[length=1.6mm]}, line width=0.45pt, black!65},
+  rq/.style={font=\scriptsize, align=center, text width=3.15cm}
+]
+\def\cA{0.0} \def\cB{3.05} \def\cC{6.10} \def\cD{9.15}
+\def\cE{12.20} \def\cF{15.25}
+\def\yT{2.20} \def\yM{1.00} \def\yB{-0.20}
+\def\sm{\scriptsize\color{black!58}}
+\node[bx, anchor=west] (pt) at (\cA,\yM+0.58)
+  {\textbf{Public tasks}\\[0.5pt]{\sm fully labelled evaluation sets;
+   16 families, 22 tasks}};
+\node[bx, anchor=west] (cm) at (\cA,\yM-0.78)
+  {\textbf{Candidate models}\\[0.5pt]{\sm 9 model families}};
+\node[bx, anchor=west] (bs) at (\cB,\yM)
+  {\textbf{Benchmark setup}\\[0.5pt]{\sm predictions cached once;
+   full labels kept as reference}};
+\draw[ar] (pt.east) -- ++(0.25,0) |- (bs.west);
+\draw[ar] (cm.east) -- ++(0.25,0) |- (bs.west);
+\node[lane, text=blue!55!black, anchor=west] at (\cC,\yT+0.86)
+  {FULL-LABEL EVALUATION};
+\node[bxf, anchor=west] (fl) at (\cC,\yT)
+  {\textbf{Full label set}\\[0.5pt]{\sm every evaluation label observed}};
+\node[bxf, anchor=west] (rm) at (\cD,\yT)
+  {\textbf{Reference metric}\\[0.5pt]{\sm compute $M^{\mathrm{ref}}$}};
+\draw[ar] (fl.east) -- (rm.west);
+\node[lane, text=red!60!black, anchor=west] at (\cC,\yB-0.86)
+  {SELECTIVE-LABEL EVALUATION};
+\node[bxs, anchor=west] (sl) at (\cC,\yB)
+  {\textbf{Selective label set}\\[0.5pt]{\sm policy $\pi$, budget $b$,
+   20 repeated draws}};
+\node[bxs, anchor=west] (om) at (\cD,\yB)
+  {\textbf{Observed metric}\\[0.5pt]{\sm compute $M^{\mathrm{obs}}$}};
+\draw[ar] (sl.east) -- (om.west);
+\draw[ar] (bs.east) -- ++(0.26,0) |- (fl.west);
+\draw[ar] (bs.east) -- ++(0.26,0) |- (sl.west);
+\node[bx, anchor=west] (ds) at (\cE,\yM)
+  {\textbf{Distortion}\\[0.5pt]{\sm compare $M^{\mathrm{obs}}$
+   with $M^{\mathrm{ref}}$}};
+\draw[ar] (rm.east) -- ++(0.26,0) |- (ds.west);
+\draw[ar] (om.east) -- ++(0.26,0) |- (ds.west);
+\node[bx, anchor=west, text width=1.85cm] (dc) at (\cF,\yM)
+  {\textbf{Decision}\\[0.5pt]{\sm model regret;\\ threshold regret}};
+\draw[ar] (ds.east) -- (dc.west);
+\def\ybar{-2.67}
+\node[lane, anchor=west] at (\cA,\ybar+0.56) {SLMR-Bench diagnosis};
+\draw[draw=black!70, rounded corners=1.4pt, line width=0.4pt]
+  (\cA,\ybar-0.40) rectangle (17.32,\ybar+0.36);
+\foreach \x in {4.33, 8.66, 12.99}{
+  \draw[black!35, line width=0.3pt] (\x,\ybar-0.40) -- (\x,\ybar+0.36);}
+\node[rq] at (2.165,\ybar) {\textbf{RQ1} metric distortion};
+\node[rq] at (6.495,\ybar) {\textbf{RQ2} decision regret};
+\node[rq] at (10.825,\ybar) {\textbf{RQ3} draw variability};
+\node[rq] at (15.155,\ybar) {\textbf{RQ4} correction reliability};
+\end{tikzpicture}
+

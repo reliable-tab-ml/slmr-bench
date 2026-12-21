@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "validation_policy": {
+    "hardware_model_restrictions": false,
+    "gpu_count_restrictions": false,
+    "independent_cell_multi_gpu_supported": true,
+    "resource_recommendations_finalized_after_measured_runs": true,
+    "safety_margins": {
+      "ram_peak_fraction": 1.25,
+      "vram_peak_fraction": 1.05,
+      "disk_peak_fraction": 1.50
+    }
+  },
+  "full_recommended_resources": {
+    "system_ram_gib": 256,
+    "gpu_count": 1,
+    "gpu_vram_gib": 80,
+    "free_working_disk_gib_excluding_inputs": 50,
+    "gpu_product_restriction": null
+  },
+  "execution_modes": {
+    "quick": {
+      "paper_mode": "quick",
+      "raw_datasets_required": false,
+      "foundation_checkpoints_required": false,
+      "accelerator_required": false
+    },
+    "representative-raw": {
+      "paper_mode": "representative_raw",
+      "raw_datasets_required": true,
+      "foundation_checkpoints_required": false,
+      "accelerator_required": false
+    },
+    "semi-full": {
+      "paper_mode": "semi-full",
+      "raw_datasets_required": true,
+      "foundation_checkpoints_required": true,
+      "accelerator_required": true
+    },
+    "full": {
+      "paper_mode": "full",
+      "raw_datasets_required": true,
+      "foundation_checkpoints_required": true,
+      "accelerator_required": true,
+      "canonical_paper_reproduction_gate": true
+    }
+  },
+  "measurements": [
+    "total and per-stage elapsed seconds",
+    "CPU model and logical cores",
+    "peak process-tree RSS",
+    "mean sampled and peak system CPU utilization",
+    "GPU model and total VRAM when present",
+    "peak device-wide VRAM use when present",
+    "mean sampled and peak GPU utilization when present",
+    "run-root disk footprint",
+    "disk consumed per stage",
+    "system-wide disk read and write bytes per stage",
+    "worker and prediction-batch settings",
+    "cold or prepopulated cache state"
+  ]
+}

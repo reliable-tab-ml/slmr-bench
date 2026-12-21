@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "datasets": [
+    {
+      "task_id": "M01-T1",
+      "name": "SECOM",
+      "source": {
+        "repository": "UCI",
+        "id": "179",
+        "url": "https://archive.ics.uci.edu/dataset/179/secom"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M02-T1",
+      "name": "APS Failure at Scania Trucks",
+      "source": {
+        "repository": "UCI",
+        "id": "421",
+        "url": "https://archive.ics.uci.edu/dataset/421"
+      },
+      "release_mode": "downloader_only",
+      "license": "Dual notice: UCI page CC BY 4.0; embedded description GPL notice",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M03-T1",
+      "name": "Cylinder Bands",
+      "source": {
+        "repository": "UCI",
+        "id": "32",
+        "url": "https://archive.ics.uci.edu/dataset/32/cylinder+bands"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M04-T1",
+      "name": "Hazelnut 9.0 GHz",
+      "source": {
+        "repository": "OpenML",
+        "id": "45536",
+        "url": "https://www.openml.org/d/45536"
+      },
+      "release_mode": "downloader_only",
+      "license": "CC BY-SA family, exact version unspecified",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M04-T2",
+      "name": "Hazelnut 9.5 GHz",
+      "source": {
+        "repository": "OpenML",
+        "id": "45537",
+        "url": "https://www.openml.org/d/45537"
+      },
+      "release_mode": "downloader_only",
+      "license": "CC BY-SA family, exact version unspecified",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M04-T3",
+      "name": "Hazelnut 10.0 GHz",
+      "source": {
+        "repository": "OpenML",
+        "id": "45538",
+        "url": "https://www.openml.org/d/45538"
+      },
+      "release_mode": "downloader_only",
+      "license": "CC BY-SA family, exact version unspecified",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M04-T4",
+      "name": "Hazelnut 10.5 GHz",
+      "source": {
+        "repository": "OpenML",
+        "id": "45539",
+        "url": "https://www.openml.org/d/45539"
+      },
+      "release_mode": "downloader_only",
+      "license": "CC BY-SA family, exact version unspecified",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M04-T5",
+      "name": "Hazelnut 11.0 GHz",
+      "source": {
+        "repository": "OpenML",
+        "id": "45540",
+        "url": "https://www.openml.org/d/45540"
+      },
+      "release_mode": "downloader_only",
+      "license": "CC BY-SA family, exact version unspecified",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M05-T1",
+      "name": "Resistance Spot Welding Insights",
+      "source": {
+        "repository": "Mendeley Data",
+        "id": "rwh8kjzdch",
+        "version": "2",
+        "url": "https://data.mendeley.com/datasets/rwh8kjzdch/2"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M06-T1",
+      "name": "Bosch Production Line Performance",
+      "source": {
+        "repository": "Kaggle",
+        "id": "bosch-production-line-performance",
+        "url": "https://www.kaggle.com/competitions/bosch-production-line-performance"
+      },
+      "release_mode": "authenticated_downloader_only",
+      "artifact_acquisition": "manual_only",
+      "license": "Kaggle Competition Terms",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M07-T1",
+      "name": "Wine Quality - Red",
+      "source": {
+        "repository": "UCI",
+        "id": "186",
+        "url": "https://archive.ics.uci.edu/dataset/186/wine+quality"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M07-T2",
+      "name": "Wine Quality - White",
+      "source": {
+        "repository": "UCI",
+        "id": "186",
+        "url": "https://archive.ics.uci.edu/dataset/186/wine+quality"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M08-T1",
+      "name": "UR3 CobotOps - Protective Stop",
+      "source": {
+        "repository": "UCI",
+        "id": "963",
+        "url": "https://archive.ics.uci.edu/dataset/963/ur3+cobotops"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M08-T2",
+      "name": "UR3 CobotOps - Grip Lost",
+      "source": {
+        "repository": "UCI",
+        "id": "963",
+        "url": "https://archive.ics.uci.edu/dataset/963/ur3+cobotops"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M09-T1",
+      "name": "Steel Plates Faults",
+      "source": {
+        "repository": "UCI",
+        "id": "198",
+        "url": "https://archive.ics.uci.edu/dataset/198/steel+plates+faults"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "M10-T1",
+      "name": "Seismic Bumps",
+      "source": {
+        "repository": "UCI",
+        "id": "266",
+        "url": "https://archive.ics.uci.edu/dataset/266/seismic+bumps"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "A01-T1",
+      "name": "Mammographic Mass",
+      "source": {
+        "repository": "UCI",
+        "id": "161",
+        "url": "https://archive.ics.uci.edu/dataset/161/mammographic+mass"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "A02-T1",
+      "name": "Cervical Cancer Risk Factors",
+      "source": {
+        "repository": "UCI",
+        "id": "383",
+        "url": "https://archive.ics.uci.edu/dataset/383/cervical+cancer+risk+factors"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "A03-T1",
+      "name": "Heart Disease (Cleveland)",
+      "source": {
+        "repository": "UCI",
+        "id": "45",
+        "url": "https://archive.ics.uci.edu/dataset/45/heart+disease"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "A04-T1",
+      "name": "South German Credit",
+      "source": {
+        "repository": "UCI",
+        "id": "522",
+        "url": "https://archive.ics.uci.edu/dataset/522/south+german+credit"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "A05-T1",
+      "name": "Bank Marketing",
+      "source": {
+        "repository": "UCI",
+        "id": "222",
+        "url": "https://archive.ics.uci.edu/dataset/222/bank+marketing"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    },
+    {
+      "task_id": "A06-T1",
+      "name": "Default of Credit Card Clients",
+      "source": {
+        "repository": "UCI",
+        "id": "350",
+        "url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients"
+      },
+      "release_mode": "raw_or_downloader",
+      "license": "CC BY 4.0",
+      "raw_payload_bundled": false,
+      "manual_download_fallback": true
+    }
+  ]
+}

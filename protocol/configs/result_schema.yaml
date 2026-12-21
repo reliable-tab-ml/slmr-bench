@@ -1,0 +1,177 @@
+registry_version: '1.0'
+status_values:
+- complete
+- failed
+- unsupported
+- not_evaluable
+- abstain_keep_no_action
+common_keys:
+- run_id
+- protocol_hash
+- data_release
+- family_id
+- task_id
+- split_id
+- model_id
+- policy_id
+- budget
+- mask_repeat
+tables:
+  model_run_index:
+    grain: task-split-model
+    columns:
+    - status
+    - seed
+    - package_version
+    - config_hash
+    - checkpoint_id
+    - checkpoint_sha256
+    - support_n
+    - prediction_n
+    - runtime_s
+    - peak_memory_mb
+    - prediction_sha256
+  mask_index:
+    grain: task-split-policy-budget-mask
+    columns:
+    - mask_seed
+    - expected_budget
+    - realized_budget
+    - selected_n
+    - observed_positive_n
+    - observed_negative_n
+    - propensity_sha256
+    - mask_sha256
+    - policy_score_generator
+    - is_logical_alias
+    - alias_source_mask_id
+  metric_long:
+    grain: task-split-model-policy-budget-mask-metric
+    columns:
+    - reference_value
+    - observed_value
+    - signed_distortion
+    - absolute_distortion
+    - valid
+    - undefined_reason
+  decision_long:
+    grain: task-split-policy-budget-mask-decision_endpoint
+    columns:
+    - reference_choice
+    - observed_choice
+    - flip
+    - regret
+    - near_tie
+  correction_long:
+    grain: task-split-model-policy-budget-mask-metric-method
+    columns:
+    - observed_error
+    - corrected_error
+    - error_delta
+    - ess_fraction
+    - weight_p99
+    - clipped_fraction
+    - valid
+    - undefined_reason
+  family_endpoint:
+    grain: family-endpoint-policy-budget-metric
+    columns:
+    - family_effect
+    - evaluable_splits
+    - evaluable_masks
+    - direction
+    - practical_flag
+    - structurally_evaluable
+    - structural_not_evaluable_reason
+    - eligible_denominator_population
+  population_inference:
+    grain: population-endpoint-policy-budget-metric
+    columns:
+    - family_n
+    - mean
+    - median
+    - ci_low
+    - ci_high
+    - direction_count
+    - sign_flip_p
+    - wilcoxon_p
+    - bh_fdr_q
+    - practical_flag
+    - eligible_family_n
+    - structural_not_evaluable_family_n
+    - coverage_fraction
+  end_to_end_action:
+    grain: case-task-split-model-policy-budget-mask-cost-action
+    columns:
+    - W1_selected_model
+    - W1_selected_threshold
+    - W2_utility
+    - utility_change_vs_no_action
+    - oracle_action_regret
+    - abstained
+rq_outputs:
+  RQ1:
+    table: rq1_distortion_by_family.csv
+    columns:
+    - family_id
+    - policy
+    - budget
+    - metric
+    - reference
+    - observed_mean
+    - absolute_distortion
+    - random_distortion
+    - excess_distortion
+    - valid_rate
+    - ci_low
+    - ci_high
+  RQ2:
+    table: rq2_decision_regret.csv
+    columns:
+    - family_id
+    - policy
+    - budget
+    - top1_flip_rate
+    - pairwise_flip_rate
+    - model_regret
+    - threshold_regret_1
+    - threshold_regret_5
+    - threshold_regret_10
+    - threshold_regret_20
+  RQ3:
+    table: rq3_stability.csv
+    columns:
+    - family_id
+    - policy
+    - budget
+    - metric
+    - within_mask_variance
+    - between_split_variance
+    - variance_ratio
+    - winner_stability_across_masks
+    - winner_stability_across_splits
+    - evaluable_masks
+    - evaluable_splits
+    - structurally_evaluable
+    - structural_not_evaluable_reason
+    - eligible_denominator_population
+  RQ4:
+    table: rq4_correction_interval.csv
+    columns:
+    - method
+    - policy
+    - budget
+    - metric
+    - observed_error
+    - corrected_error
+    - error_delta
+    - improvement_rate
+    - worse_rate
+    - ess_fraction
+    - weight_p99
+    - ci_coverage
+    - ci_width
+traceability_rules:
+  budget_1_alias: logical rows retain alias_source_mask_id and match P0
+  policy_generator: P2-P5 identifies C1 or C5 generator
+  structural_not_evaluable: separate from failure and metric invalidity

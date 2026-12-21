@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "cpu_workers": "auto",
+  "classical_n_jobs": "auto",
+  "gpu_devices": "auto",
+  "prediction_scheduler": "canonical",
+  "prediction_scheduler_policy": {
+    "canonical": "submitted experiment order: task, split, then model; one scientific cell completes before the next begins",
+    "accelerated": "optional non-authoritative throughput diagnostic; parallel CPU/GPU cell scheduling must not be used as submitted-paper reproduction evidence unless the final numerical gate independently passes"
+  },
+  "foundation_device_policy": "canonical mode preserves submitted model lanes (F1 uses the first listed GPU and F2 uses the second when present); accelerated diagnostic mode uses a shared largest-work-first queue",
+  "classical_device_policy": "canonical mode executes classical cells in submitted order with registered estimator parallelism; accelerated diagnostic mode may run a CPU worker queue concurrently with foundation GPU queues",
+  "prediction_batch_size": {
+    "default": 32768,
+    "user_override_allowed": true
+  },
+  "environment_overrides": {
+    "SLMR_CPU_WORKERS": "positive integer or auto",
+    "SLMR_CLASSICAL_N_JOBS": "nonzero integer or auto",
+    "SLMR_GPU_DEVICES": "comma-separated CUDA indices, cpu, or auto (in a run, auto selects cuda:0 when a GPU is detected and the CPU otherwise; the resources command lists every detected GPU for auto)",
+    "SLMR_PREDICTION_BATCH_SIZE": "positive integer",
+    "SLMR_PREDICTION_SCHEDULER": "canonical or accelerated; public reproduction defaults to canonical"
+  }
+}

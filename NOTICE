@@ -1,0 +1,17 @@
+SLMR-Bench
+
+Copyright 2026 Jongkyun Oh and Wonbin Ahn.
+
+The source code in this repository is licensed under Apache-2.0. The original
+benchmark specification, the documentation, and the reference results under
+`reference/` are licensed under CC BY-NC 4.0.
+
+Raw datasets, model checkpoints, and third-party packages are not covered by
+those licenses. They are not distributed here and remain governed by their
+respective source licenses and provider terms.
+
+The TabPFN checkpoint used by model F1 is released by Prior Labs GmbH under
+the TABPFN-2.5 License v1.1, which limits the model and its outputs to
+non-commercial use:
+https://huggingface.co/Prior-Labs/tabpfn_2_5/blob/main/LICENSE
+

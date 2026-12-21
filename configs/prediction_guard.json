@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0",
+  "contract_path": "reference/prediction_cell_contract.parquet",
+  "contract_sha256": "65dbcfc49ef6bdb2cada1da2197d3e6315880ead62fa7264aafac0196ad25766",
+  "contract_rows": 27081,
+  "contract_cells": 1593,
+  "metrics_per_cell": 17,
+  "basis": {
+    "description": "Full-label metric values for every submitted-run task, split, model, and registered metric, evaluated at the deployment threshold selected from validation predictions by the registered 10:1 cost-utility rule",
+    "authoritative_source_rows": 21664800,
+    "authoritative_metric_manifest_sha256": "7fd116b803ccdb88f411fd528a389dc417ce95b054095d1a17d33a7468107334",
+    "authoritative_deployment_thresholds_sha256": "78a2d34a99f388d83bf0fdacb52b00dcee14d9b7af3b3efffac34dbfd2f3fe1c",
+    "row_level_predictions_bundled": false
+  },
+  "final_paper_tolerance": {
+    "absolute": 1e-10,
+    "relative": 1e-8
+  },
+  "early_guard": {
+    "warning_max_absolute_difference": 0.0001,
+    "fatal_above_absolute_difference": 0.001,
+    "deployment_threshold_absolute_tolerance": 1e-12,
+    "exact_fields": [
+      "reference_metric_valid",
+      "reference_undefined_reason"
+    ]
+  }
+}

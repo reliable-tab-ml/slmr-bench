@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "allowed_statuses": [
+    "PASS",
+    "FAIL",
+    "INPUT_REQUIRED",
+    "NOT_RUN_BY_MODE"
+  ],
+  "modules": [
+    {
+      "id": "R0",
+      "name": "Paper and reference identity",
+      "verifies": "Submitted-paper contract, bundled reference identity, manifests, schemas, and registered row counts.",
+      "mode_scope": {
+        "quick": "full bundled paper/reference identity",
+        "representative-raw": "submitted-paper contract and representative archive identity",
+        "semi-full": "submitted-paper contract, execution inputs, and bundled reference identity",
+        "full": "full submitted-paper and reference identity"
+      }
+    },
+    {
+      "id": "R1",
+      "name": "Acquisition",
+      "verifies": "Provider source, acquisition mode, filename, byte size, SHA-256, and provider-controlled access state.",
+      "mode_scope": {
+        "quick": null,
+        "representative-raw": "three registered provider archives",
+        "semi-full": "all 22 registered tasks",
+        "full": "all 22 registered tasks"
+      }
+    },
+    {
+      "id": "R2",
+      "name": "Parsing and schema",
+      "verifies": "Parser, target, predictors, feature/class counts, schema, and finite-value rules.",
+      "mode_scope": {
+        "quick": "bundled result-table schemas only",
+        "representative-raw": "all three representative tasks",
+        "semi-full": "all 22 tasks",
+        "full": "all 177 task-split cells"
+      }
+    },
+    {
+      "id": "R3",
+      "name": "Row identity and partitioning",
+      "verifies": "Stable row identity, S0-S3 partition rules, determinism, and leakage exclusion.",
+      "mode_scope": {
+        "quick": null,
+        "representative-raw": "three representative tasks and the three principal split mechanisms",
+        "semi-full": "one split per task",
+        "full": "all 177 task-split cells"
+      }
+    },
+    {
+      "id": "R4",
+      "name": "Model and prediction",
+      "verifies": "Model adapters, fixed packages/parameters, deterministic seeds, probability interfaces, and immutable prediction caches.",
+      "mode_scope": {
+        "quick": null,
+        "representative-raw": null,
+        "semi-full": "22 task splits by nine models, 198 attempts",
+        "full": "177 task splits by nine models, 1593 attempts"
+      }
+    },
+    {
+      "id": "R5",
+      "name": "Observation protocol",
+      "verifies": "Registered P1-P5 policies, budget grid, repeated draws, exact propensities, full-budget aliasing, and no-redraw rules.",
+      "mode_scope": {
+        "quick": "bundled result structure only",
+        "representative-raw": null,
+        "semi-full": "complete one-split policy, budget, and draw roster",
+        "full": "complete registered policy, budget, and draw roster"
+      }
+    },
+    {
+      "id": "R6",
+      "name": "Measurement and correction",
+      "verifies": "Registered metrics, evaluability, correction interfaces, effective sample size, and weight diagnostics.",
+      "mode_scope": {
+        "quick": "bundled result structure and paper-asset inputs",
+        "representative-raw": null,
+        "semi-full": "one-split execution scope",
+        "full": "complete registered roster and downstream analyses"
+      }
+    },
+    {
+      "id": "R7",
+      "name": "Decision endpoints",
+      "verifies": "Model-selection regret, threshold regret, registered cost ratios, and eligible end-to-end actions.",
+      "mode_scope": {
+        "quick": "bundled result structure and paper-asset inputs",
+        "representative-raw": null,
+        "semi-full": "one-split execution for every registered cost setting",
+        "full": "complete decision and end-to-end analyses"
+      }
+    },
+    {
+      "id": "R8",
+      "name": "Aggregation and inference",
+      "verifies": "Split/task/family aggregation, task-variant collapse, bootstrap, tests, multiplicity adjustment, statuses, and eligibility.",
+      "mode_scope": {
+        "quick": "bundled aggregate verification",
+        "representative-raw": null,
+        "semi-full": null,
+        "full": "complete paper aggregation and inference"
+      }
+    },
+    {
+      "id": "R9",
+      "name": "Paper assets and comparison",
+      "verifies": "Semantic-key result comparison, table/figure generation, and paper value and claim comparison.",
+      "mode_scope": {
+        "quick": "full regeneration from bundled references",
+        "representative-raw": null,
+        "semi-full": null,
+        "full": "publication tables, figure sources, and comparison of the submitted result rows"
+      }
+    },
+    {
+      "id": "R10",
+      "name": "Provenance and resources",
+      "verifies": "Environment, resolved configuration, input/output hashes, elapsed time, CPU/RAM/GPU/VRAM, disk I/O, and cache state.",
+      "mode_scope": {
+        "quick": "measured",
+        "representative-raw": "measured",
+        "semi-full": "measured",
+        "full": "measured"
+      }
+    }
+  ]
+}

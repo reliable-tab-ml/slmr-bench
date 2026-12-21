@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "package_status": "public_release",
+  "package_version": "1.7.0",
+  "repository": "https://github.com/reliable-tab-ml/slmr-bench",
+  "raw_datasets_bundled": false,
+  "model_checkpoints_bundled": false,
+  "verification_modes": [
+    "quick",
+    "representative-raw",
+    "semi-full",
+    "full"
+  ],
+  "workflow_namespaces": [
+    "submitted_paper_reproduction",
+    "isolated_extension"
+  ],
+  "execution_automation": {
+    "interface": "validate-track",
+    "package_local_default_paths": true,
+    "automatic_dataset_acquisition": "reproduction_except_M06-T1",
+    "automatic_first_manual_fallback_tasks": [
+      "M04-T1",
+      "M04-T2",
+      "M04-T3",
+      "M04-T4",
+      "M04-T5",
+      "M05-T1"
+    ],
+    "bosch_M06_manual_only": true,
+    "automatic_checkpoint_acquisition": true,
+    "extension_dataset_acquisition": "manual_only",
+    "extension_model_acquisition": "manual_only",
+    "one_command_per_mode": true,
+    "one_diagnostic_log_per_invocation": true,
+    "derived_output_directories": "stage05-stage07 and stage11-stage13; every path is recorded in setup/run/manifests",
+    "legacy_derived_output_directories": "read_compatible_only"
+  },
+  "paper_contract": {
+    "paper_identity": "reference/paper_contract/manifest.json",
+    "result_rows": {
+      "rq1": 7666,
+      "rq2": 5920,
+      "rq3": 4080,
+      "rq4": 4000,
+      "end_to_end": 12001
+    }
+  },
+  "reference_comparison": "exact semantic keys, schemas, null and finite structure, integer counts, statuses, eligibility, support, and decisions; finite numerical differences are evaluated under the registered paper tolerances",
+  "implemented_extension_modules": [
+    "dataset_extension",
+    "model_extension"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "contract_version": "1.3.0",
+  "paper": {
+    "title": "When Monitoring Labels Are Selective: SLMR-Bench for Measurement-to-Decision Reliability in Tabular ML",
+    "status": "accepted_final_version",
+    "pages": 12,
+    "bytes": 653617,
+    "sha256": "82bc644bd06ef564ac456145d9a4c5e31c4e6e495c50a8214909d95059146605"
+  },
+  "result_sets": {
+    "rq1": 7666,
+    "rq2": 5920,
+    "rq3": 4080,
+    "rq4": 4000,
+    "end_to_end": 12001
+  },
+  "comparison": {
+    "key": "result_id",
+    "exact": [
+      "result identity",
+      "schema",
+      "null and finite structure",
+      "status",
+      "eligibility",
+      "decision labels"
+    ],
+    "numeric_tolerances": "configs/reproduction_tolerances.json",
+    "publication_rounding": "exact submitted display"
+  }
+}

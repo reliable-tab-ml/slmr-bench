@@ -1,0 +1,158 @@
+registry_version: '1.0'
+primary_monitoring_metrics:
+- auprc
+- recall
+- brier
+- cost_utility_10
+threshold_metric_rule:
+  primary_deployment_threshold: validation-selected threshold maximizing 10:1 utility
+  threshold_regret_grid: fixed probability grid plus validation score quantiles
+  same_grid_all_cost_ratios: true
+metrics:
+- id: auprc
+  family: ranking
+  direction: higher
+  range:
+  - 0
+  - 1
+  undefined_if: no positive class
+  interpretation: 0.08 distortion = 8 percentage-point difference
+- id: auroc
+  family: ranking
+  direction: higher
+  range:
+  - 0
+  - 1
+  undefined_if: single class
+- id: recall
+  family: detection
+  direction: higher
+  range:
+  - 0
+  - 1
+  threshold: validation deployment threshold
+  undefined_if: no positives
+- id: precision
+  family: threshold
+  direction: higher
+  range:
+  - 0
+  - 1
+  threshold: validation deployment threshold
+  undefined_if: no predicted positives
+- id: specificity
+  family: threshold
+  direction: higher
+  range:
+  - 0
+  - 1
+  threshold: validation deployment threshold
+  undefined_if: no negatives
+- id: f1
+  family: threshold
+  direction: higher
+  range:
+  - 0
+  - 1
+  threshold: validation deployment threshold
+  undefined_if: zero denominator
+- id: balanced_accuracy
+  family: threshold
+  direction: higher
+  range:
+  - 0
+  - 1
+  threshold: validation deployment threshold
+  undefined_if: single class
+- id: mcc
+  family: threshold
+  direction: higher
+  range:
+  - -1
+  - 1
+  threshold: validation deployment threshold
+  undefined_if: zero denominator
+- id: brier
+  family: calibration
+  direction: lower
+  range:
+  - 0
+  - 1
+- id: ece10
+  family: calibration
+  direction: lower
+  range:
+  - 0
+  - 1
+  binning: 10 equal-width bins
+  empty_bin_rule: ignore
+- id: log_loss
+  family: calibration
+  direction: lower
+  range: nonnegative
+  probability_clip:
+  - 1.0e-15
+  - 0.999999999999999
+- id: missed_detection_rate
+  family: operational
+  direction: lower
+  range:
+  - 0
+  - 1
+  threshold: validation deployment threshold
+- id: false_alarm_rate
+  family: operational
+  direction: lower
+  range:
+  - 0
+  - 1
+  threshold: validation deployment threshold
+- id: cost_utility_1
+  family: operational
+  direction: higher
+  cost_ratio: '1:1'
+  role: sensitivity
+- id: cost_utility_5
+  family: operational
+  direction: higher
+  cost_ratio: '5:1'
+  role: sensitivity
+- id: cost_utility_10
+  family: operational
+  direction: higher
+  cost_ratio: '10:1'
+  role: primary
+- id: cost_utility_20
+  family: operational
+  direction: higher
+  cost_ratio: '20:1'
+  role: sensitivity
+utility_formula: U=-(c_FN*FN+c_FP*FP)/N
+reliability_outcomes:
+  confirmatory_primary:
+  - scarcity_absolute_distortion
+  - same_budget_excess_selection_distortion
+  - model_selection_regret
+  - classification_threshold_regret
+  mandatory_diagnostics:
+  - signed_distortion
+  - valid_metric_rate
+  - within_split_mask_variance_ratio
+  - observed_positive_count
+  - observed_negative_count
+  registered_secondary:
+  - rank_correlations
+  - top1_topk_pairwise_flips
+  - calibration_sensitivity
+  - interval_coverage
+  - correction_error_delta
+  - fairness_gaps
+  - end_to_end_action_regret
+interpretive_flags_not_success_gates:
+  scarcity_absolute_distortion: 0.02
+  excess_selection_distortion: 0.01
+  model_selection_regret: 0.01
+  classification_threshold_regret: 0.01
+  mask_variance_ratio: 0.25
+  ci_coverage_gap: 0.05
+invalid_rule: Store not_evaluable and undefined_reason; never replace with zero.

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "python": "3.12",
+  "scientific_packages": {
+    "numpy": "2.5.0",
+    "pandas": "3.0.3",
+    "pyarrow": "24.0.0",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.3.0",
+    "catboost": "1.2.10",
+    "torch": "2.11.0+cu128",
+    "tabpfn": "8.0.8",
+    "tabicl": "2.1.1"
+  },
+  "paper_asset_packages": {
+    "matplotlib": "3.11.1"
+  },
+  "data_packages": {
+    "openpyxl": "3.1.5",
+    "xlrd": "2.0.2"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.1",
+  "numbered_tables": [
+    {"table_id": "T18", "filename": "tab_c5.tex", "paper_table": 1, "paper_location": "Table 1, Section 5.2", "title": "Distortion and model-selection regret under the two policy-score generators"},
+    {"table_id": "T05", "filename": "tab_rq3.tex", "paper_table": 2, "paper_location": "Table 2, Section 5.3", "title": "RQ3 stability"},
+    {"table_id": "T06", "filename": "tab_rq4_correction.tex", "paper_table": 3, "paper_location": "Table 3, Section 5.4", "title": "RQ4 correction behavior"},
+    {"table_id": "T15", "filename": "tab_e2e.tex", "paper_table": 4, "paper_location": "Table 4, Section 6", "title": "APS monitoring-to-action outcomes"},
+    {"table_id": "T01", "filename": "tab_datasets.tex", "paper_table": 5, "paper_location": "Table 5, Appendix A", "title": "Task inventory"},
+    {"table_id": "T02", "filename": "tab_rq1.tex", "paper_table": 6, "paper_location": "Table 6, Appendix A", "title": "RQ1 AUPRC distortion"},
+    {"table_id": "T03", "filename": "tab_rq1_metrics.tex", "paper_table": 7, "paper_location": "Table 7, Appendix A", "title": "RQ1 headline metrics"},
+    {"table_id": "T08", "filename": "tab_rq2.tex", "paper_table": 8, "paper_location": "Table 8, Appendix A", "title": "RQ2 decision regret"},
+    {"table_id": "T16", "filename": "tab_realized_counts.tex", "paper_table": 9, "paper_location": "Table 9, Appendix B", "title": "Realized label counts"},
+    {"table_id": "T14", "filename": "tab_inference_headlines.tex", "paper_table": 10, "paper_location": "Table 10, Appendix B", "title": "Inferential audit"},
+    {"table_id": "T17", "filename": "tab_generator.tex", "paper_table": 11, "paper_location": "Table 11, Appendix C", "title": "Policy-score generator sensitivity"}
+  ],
+  "unprinted_tables": [
+    {"table_id": "T04", "filename": "tab_rq2_cost.tex", "paper_location": "not printed in the paper", "title": "RQ2 cost sensitivity"},
+    {"table_id": "T07", "filename": "tab_rq4_interval.tex", "paper_location": "not printed in the paper", "title": "RQ4 reference-inclusion diagnostic"},
+    {"table_id": "T09", "filename": "tab_dist_recall.tex", "paper_location": "not printed in the paper", "title": "Recall distortion"},
+    {"table_id": "T10", "filename": "tab_dist_brier.tex", "paper_location": "not printed in the paper", "title": "Brier distortion"},
+    {"table_id": "T11", "filename": "tab_dist_cost_utility_10.tex", "paper_location": "not printed in the paper", "title": "Cost-utility distortion"},
+    {"table_id": "T12", "filename": "tab_taskdoc.tex", "paper_location": "not printed in the paper", "title": "Per-task documentation"},
+    {"table_id": "T13", "filename": "tab_model_coverage.tex", "paper_location": "not printed in the paper", "title": "Model execution coverage"}
+  ],
+  "figures": [
+    {"figure_id": "F01", "filename": "fig_teaser", "asset_class": "conceptual", "paper_location": "Figure 1, Section 1", "source": "conceptual_figures/fig_teaser.tikz.tex", "source_sha256": "0e04a22dcce30b449d5dd6d57cf9bf37ff636de3f03f743f2f768d39d467b7d5", "paper_figure": 1},
+    {"figure_id": "F02", "filename": "fig_rq1.pdf", "asset_class": "data_driven", "paper_location": "Figure 2, Section 5.1", "paper_figure": 2},
+    {"figure_id": "F03", "filename": "fig_rq2.pdf", "asset_class": "data_driven", "paper_location": "Figure 3, Section 5.2", "paper_figure": 3},
+    {"figure_id": "F06", "filename": "fig_e2e.pdf", "asset_class": "data_driven", "paper_location": "Figure 4, Appendix A", "paper_figure": 4}
+  ],
+  "unprinted_figures": [
+    {"figure_id": "F04", "filename": "fig_rq3.pdf", "asset_class": "data_driven", "paper_location": "not printed in the paper"},
+    {"figure_id": "F05", "filename": "fig_e2e_protocol", "asset_class": "conceptual", "paper_location": "not printed in the paper", "source": "conceptual_figures/fig_e2e_protocol.tikz.tex", "source_sha256": "d87baa1153d00d67538849b324243ba74422bf7e96a58c4498e72914cf204c78"},
+    {"figure_id": "F07", "filename": "fig_rq4.pdf", "asset_class": "data_driven", "paper_location": "not printed in the paper"}
+  ],
+  "headline_audits": [
+    {"asset_id": "H01", "filename": "headline_numbers.txt", "paper_location": "Abstract, body, captions, and appendix", "title": "Publication-facing headline number audit"}
+  ]
+}

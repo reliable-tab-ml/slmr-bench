@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "datasets": [
+    {
+      "task_id": "A02-T1",
+      "family_id": "A02",
+      "name": "Cervical Cancer Risk Factors",
+      "provider": "UCI Machine Learning Repository",
+      "provider_dataset_id": "383",
+      "source_url": "https://archive.ics.uci.edu/static/public/383/cervical+cancer+risk+factors.zip",
+      "archive_filename": "uci_383_cervical_cancer_risk_factors.zip",
+      "expected_archive_sha256": "d86f38fbb1f4c40c22c240127875d7a83a2f96238f7ed5a388e2277cfb79a742",
+      "expected_archive_size_bytes": 102221,
+      "license_expression": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "archive_member": "risk_factors_cervical_cancer.csv",
+      "parser": "cervical_cancer",
+      "target": "Biopsy",
+      "positive_values": [
+        "1",
+        "1.0"
+      ],
+      "expected": {
+        "rows": 858,
+        "features": 28,
+        "positive": 55,
+        "negative": 803
+      },
+      "excluded_columns": [
+        "Hinselmann",
+        "Schiller",
+        "Citology",
+        "Biopsy",
+        "Dx",
+        "Dx:Cancer",
+        "Dx:CIN",
+        "Dx:HPV"
+      ],
+      "split": {
+        "method": "repeated_stratified",
+        "repeats": 10,
+        "fractions": {
+          "train": 0.4,
+          "validation": 0.2,
+          "evaluation": 0.4
+        }
+      }
+    },
+    {
+      "task_id": "M03-T1",
+      "family_id": "M03",
+      "name": "Cylinder Bands",
+      "provider": "UCI Machine Learning Repository",
+      "provider_dataset_id": "32",
+      "source_url": "https://archive.ics.uci.edu/static/public/32/cylinder+bands.zip",
+      "archive_filename": "uci_32_cylinder_bands.zip",
+      "expected_archive_sha256": "1a7aeb11b3520dcb757d299a304e2fef4042352b633a1cedc3141cb7bfd04598",
+      "expected_archive_size_bytes": 19720,
+      "license_expression": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "archive_member": "bands.data",
+      "parser": "cylinder_bands",
+      "target": "band_type",
+      "positive_values": [
+        "band"
+      ],
+      "expected": {
+        "rows": 540,
+        "features": 34,
+        "positive": 228,
+        "negative": 312
+      },
+      "excluded_columns": [
+        "timestamp",
+        "cylinder_number",
+        "customer",
+        "job_number",
+        "press"
+      ],
+      "split": {
+        "method": "repeated_stratified_group",
+        "group_column": "cylinder_number",
+        "repeats": 10,
+        "fractions": {
+          "train": 0.5,
+          "validation": 0.25,
+          "evaluation": 0.25
+        }
+      }
+    },
+    {
+      "task_id": "M01-T1",
+      "family_id": "M01",
+      "name": "SECOM",
+      "provider": "UCI Machine Learning Repository",
+      "provider_dataset_id": "179",
+      "source_url": "https://archive.ics.uci.edu/static/public/179/secom.zip",
+      "archive_filename": "uci_179_secom.zip",
+      "expected_archive_sha256": "eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e",
+      "expected_archive_size_bytes": 1964989,
+      "license_expression": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "archive_member": "secom.data",
+      "required_archive_members": [
+        "secom.data",
+        "secom_labels.data"
+      ],
+      "parser": "secom",
+      "target": "Pass/Fail",
+      "positive_values": [
+        "1",
+        "1.0"
+      ],
+      "expected": {
+        "rows": 1567,
+        "features": 590,
+        "positive": 104,
+        "negative": 1463
+      },
+      "excluded_columns": [
+        "Time",
+        "parsed Time"
+      ],
+      "split": {
+        "method": "chronological",
+        "order_column": "parsed Time",
+        "repeats": 1,
+        "fractions": {
+          "train": 0.5,
+          "validation": 0.25,
+          "evaluation": 0.25
+        }
+      }
+    }
+  ]
+}

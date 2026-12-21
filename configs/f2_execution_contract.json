@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "model_id": "F2",
+  "runtime": "TabICLClassifier",
+  "prediction_batch_size": 32768,
+  "normalization_order": [
+    "none",
+    "power"
+  ],
+  "apply_scope": "all_cells",
+  "order_basis": "declared_model_ensemble_order",
+  "determinism_guard": {
+    "preserve_declared_sequence": true,
+    "reject_hash_derived_order": true
+  }
+}

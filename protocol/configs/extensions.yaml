@@ -1,0 +1,197 @@
+registry_version: '1.0'
+principle: All extensions registered before full run; no result-triggered follow-up.
+calibration_sensitivity:
+  tasks: all 22
+  models: all 9
+  methods:
+  - raw
+  - platt
+  - isotonic
+  fit_partition: validation only
+  policy_recompute: true
+  outputs:
+  - ECE
+  - Brier
+  - selection Jaccard
+interval_reliability:
+  tasks: all 22
+  models: all 9
+  policies:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  budgets:
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.5
+  masks: 20
+  metrics:
+  - auprc
+  - recall
+  - brier
+  - cost_utility_10
+  methods:
+  - naive_percentile
+  - weighted_hajek
+  - weighted_clipped_20
+  - weighted_clipped_100
+  confidence_levels:
+  - 0.9
+  - 0.95
+  bootstrap_resamples: 500
+policy_scorer_sensitivity:
+  tasks: all 22
+  candidate_models: all 9
+  primary_generator: C1
+  sensitivity_generator: C5
+  policies:
+  - P2
+  - P3
+  - P4
+  - P5
+  budgets:
+  - 0.01
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.5
+  masks: 20
+concentration_sensitivity:
+  tasks: all 22
+  models: all 9 with shared masks
+  budgets:
+  - 0.01
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.5
+  alpha:
+  - 0.5
+  - 2.0
+  - 4.0
+  hybrid_lambda:
+  - 0.25
+  - 0.75
+  masks: 20
+deterministic_stress:
+  tasks: all 22
+  models: all 9
+  budgets:
+  - 0.01
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.5
+  policies:
+  - top_risk
+  - top_uncertainty
+  - threshold_triggered
+  masks: 1
+  correction_eligible: false
+oracle_mnar:
+  tasks: all 22
+  models: all 9
+  budgets:
+  - 0.01
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.5
+  odds_ratios:
+  - 0.25
+  - 0.5
+  - 2.0
+  - 4.0
+  masks: 20
+  deployable: false
+  correction_eligible: false
+self_triggered:
+  all_tasks: true
+  all_models: true
+  policies:
+  - risk
+  - uncertainty
+  budgets:
+  - 0.05
+  - 0.1
+  - 0.2
+  mask_repeats: 20
+  model_specific_masks: true
+fairness:
+  tasks:
+    A01-T1:
+    - age_quartile
+    A03-T1:
+    - age_quartile
+    - sex
+    A06-T1:
+    - AGE_quartile
+    - SEX
+    - MARRIAGE
+  bin_fit: train only
+  support:
+    evaluation_subgroup_n: 30
+    reference_each_class: 5
+    observed_each_class: 3
+  interpretation: descriptive heterogeneity
+dedup_sensitivity:
+  tasks:
+  - A01-T1
+  - A02-T1
+  - M06-T1
+  - M07-T1
+  - M07-T2
+  rule: one deterministic representative per exact (X,y); never collapse conflicting-X
+  full_universal_core_repeated: true
+end_to_end_case_study:
+  role: registered secondary Appendix demonstration
+  datasets:
+    M02-T1: required
+    M06-T1: conditional on authenticated access and resource gate
+  dataflow:
+  - Train
+  - Validation
+  - Monitoring W1
+  - Action selection
+  - Post-decision W2
+  w1_w2: deterministic stratified 50/50; W2 labels forbidden during action selection
+  w1_w2_seed: 789778862
+  models: all 9
+  policies:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  budgets:
+  - 0.05
+  - 0.1
+  - 0.2
+  masks: 20
+  cost_ratios:
+  - 1
+  - 5
+  - 10
+  - 20
+  actions:
+  - no_action
+  - threshold_only
+  - model_only
+  - joint_model_threshold
+  comparators:
+  - no_action
+  - selective_observed_action
+  - same_budget_random_action
+  - full_W1_oracle_action
+  retraining: false

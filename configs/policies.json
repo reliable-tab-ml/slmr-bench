@@ -1,0 +1,184 @@
+{
+  "registry_version": "1.0",
+  "mask_partition": "evaluation",
+  "policy_score_model": {
+    "primary": "C1 Logistic Regression trained on Train only",
+    "registered_sensitivity": "C5 LightGBM trained on identical Train partition",
+    "evaluation_label_access": false
+  },
+  "same_mask_across_candidate_models": true,
+  "epsilon": 0.0001,
+  "budgets": [
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+  ],
+  "mask_repeats": 20,
+  "controls": [
+    {
+      "id": "P0",
+      "name": "full_reference",
+      "formula": "pi_i=1",
+      "role": "offline reference; not deployable evidence"
+    }
+  ],
+  "primary_policies": [
+    {
+      "id": "P1",
+      "name": "random_audit",
+      "formula": "pi_i=b",
+      "exact_propensity": true
+    },
+    {
+      "id": "P2",
+      "name": "stochastic_risk",
+      "score": "p_hat_i",
+      "formula": "s_i=(epsilon+p_hat_i)^alpha; pi_i=clip(c*s_i,epsilon,1)",
+      "alpha": 1.0,
+      "c_solver": "monotone bisection to target mean budget",
+      "exact_propensity": true
+    },
+    {
+      "id": "P3",
+      "name": "stochastic_uncertainty",
+      "score": "1-|2*p_hat_i-1|",
+      "formula": "s_i=(epsilon+uncertainty_i)^alpha; pi_i=clip(c*s_i,epsilon,1)",
+      "alpha": 1.0,
+      "c_solver": "monotone bisection to target mean budget",
+      "exact_propensity": true
+    },
+    {
+      "id": "P4",
+      "name": "hybrid_random_risk",
+      "formula": "pi_i=lambda*b+(1-lambda)*q_i_risk",
+      "lambda": 0.5,
+      "exact_propensity": true
+    },
+    {
+      "id": "P5",
+      "name": "hybrid_random_uncertainty",
+      "formula": "pi_i=lambda*b+(1-lambda)*q_i_uncertainty",
+      "lambda": 0.5,
+      "exact_propensity": true
+    }
+  ],
+  "common_rules": [
+    "Store row-level propensity, expected and realized budget, selected count, and class support.",
+    "At budget 1.0 set every propensity to 1.",
+    "Do not redraw empty or single-class samples.",
+    "Observation policy cannot read evaluation labels."
+  ],
+  "full_budget_alias": {
+    "budget": 1.0,
+    "logical_cells_preserved": true,
+    "physical_mask_generation": "one P0 full-reference mask per task-split reused for P1-P5 and repeats",
+    "equivalence_assertion_required": true
+  },
+  "registered_extensions": {
+    "concentration": {
+      "all_tasks": true,
+      "all_models_shared_masks": true,
+      "alpha": [
+        0.5,
+        2.0,
+        4.0
+      ],
+      "hybrid_lambda": [
+        0.25,
+        0.75
+      ],
+      "budgets": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "mask_repeats": 20
+    },
+    "deterministic_stress": {
+      "all_tasks": true,
+      "policies": [
+        "top_risk",
+        "top_uncertainty",
+        "threshold_triggered"
+      ],
+      "budgets": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "mask_repeats": 1,
+      "correction_eligible": false
+    },
+    "self_triggered": {
+      "all_tasks": true,
+      "all_models": true,
+      "policies": [
+        "risk",
+        "uncertainty"
+      ],
+      "budgets": [
+        0.05,
+        0.1,
+        0.2
+      ],
+      "mask_repeats": 20,
+      "model_specific_masks": true
+    },
+    "oracle_mnar": {
+      "all_tasks": true,
+      "odds_ratios": [
+        0.25,
+        0.5,
+        2.0,
+        4.0
+      ],
+      "budgets": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "mask_repeats": 20,
+      "deployable": false,
+      "correction_eligible": false
+    },
+    "policy_scorer_sensitivity": {
+      "all_tasks": true,
+      "all_candidate_models": true,
+      "primary_generator": "C1",
+      "sensitivity_generator": "C5",
+      "policies": [
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "budgets": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "mask_repeats": 20
+    }
+  }
+}

@@ -1,0 +1,41 @@
+registry_version: '1.0'
+scope: All 22 tasks, all 9 models, all frozen splits, P1-P5, eight budgets, 20 masks; four primary metrics.
+eligibility: Only stochastic policies with positive logged propensities.
+methods:
+- id: observed_only
+  definition: Metric on observed labels without weighting
+  literature_role: baseline
+- id: ipw_ht
+  definition: Horvitz-Thompson inverse-probability weighted estimator
+  reference: Horvitz and Thompson (1952)
+- id: hajek_snipw
+  definition: Self-normalized/Hájek inverse-probability estimator
+  reference: Hájek finite-population ratio estimation
+- id: clipped_ipw_20
+  definition: IPW weights clipped at 20
+- id: clipped_ipw_100
+  definition: IPW weights clipped at 100
+- id: estimated_propensity
+  definition: 20 equal-width policy-score bins; smoothed propensity clipped [1e-4,1]
+  reference: Rosenbaum and Rubin (1983)
+- id: score_bin_expected_value
+  definition: Deterministic expected-value completion from smoothed score bins
+  reference: Rubin (1987)
+  accepted_input_ids:
+  - score_bin_expected_value
+  - multiple_imputation_k5
+  registered_rng_order_id: multiple_imputation_k5
+reported_diagnostics:
+- absolute_error_reduction
+- median_error_delta
+- 1_to_99_trimmed_mean_error_delta
+- improvement_rate
+- worse_rate
+- ess_fraction
+- weight_p99
+- clipped_fraction
+prohibited:
+- arithmetic mean of recovery ratios
+- using y_true as estimated-propensity feature
+- calling any correction a universal winner
+verification_bias_reference: Begg and Greenes (1983)

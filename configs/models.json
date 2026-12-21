@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "model_count": 9,
+  "models": [
+    {
+      "id": "C1",
+      "name": "Logistic Regression",
+      "package": "scikit-learn",
+      "requested_version": "1.9.0",
+      "estimator": "sklearn.linear_model.LogisticRegression",
+      "preprocessing_adapter": "linear_sparse",
+      "overrides": {
+        "max_iter": 2000,
+        "random_state": "model_seed_if_supported"
+      }
+    },
+    {
+      "id": "C2",
+      "name": "Random Forest",
+      "package": "scikit-learn",
+      "requested_version": "1.9.0",
+      "estimator": "sklearn.ensemble.RandomForestClassifier",
+      "preprocessing_adapter": "tree_encoded",
+      "overrides": {
+        "random_state": "model_seed",
+        "n_jobs": "user_configurable"
+      }
+    },
+    {
+      "id": "C3",
+      "name": "ExtraTrees",
+      "package": "scikit-learn",
+      "requested_version": "1.9.0",
+      "estimator": "sklearn.ensemble.ExtraTreesClassifier",
+      "preprocessing_adapter": "tree_encoded",
+      "overrides": {
+        "random_state": "model_seed",
+        "n_jobs": "user_configurable"
+      }
+    },
+    {
+      "id": "C4",
+      "name": "HistGradientBoosting",
+      "package": "scikit-learn",
+      "requested_version": "1.9.0",
+      "estimator": "sklearn.ensemble.HistGradientBoostingClassifier",
+      "preprocessing_adapter": "dense_encoded",
+      "overrides": {
+        "random_state": "model_seed"
+      }
+    },
+    {
+      "id": "C5",
+      "name": "LightGBM",
+      "package": "lightgbm",
+      "requested_version": "4.6.0",
+      "estimator": "lightgbm.LGBMClassifier",
+      "preprocessing_adapter": "tree_encoded",
+      "overrides": {
+        "random_state": "model_seed",
+        "n_jobs": "user_configurable",
+        "verbosity": -1
+      }
+    },
+    {
+      "id": "C6",
+      "name": "XGBoost",
+      "package": "xgboost",
+      "requested_version": "3.3.0",
+      "estimator": "xgboost.XGBClassifier",
+      "preprocessing_adapter": "tree_encoded",
+      "overrides": {
+        "random_state": "model_seed",
+        "n_jobs": "user_configurable",
+        "eval_metric": "logloss",
+        "verbosity": 0
+      }
+    },
+    {
+      "id": "C7",
+      "name": "CatBoost",
+      "package": "catboost",
+      "requested_version": "1.2.10",
+      "estimator": "catboost.CatBoostClassifier",
+      "preprocessing_adapter": "catboost_native",
+      "overrides": {
+        "random_seed": "model_seed",
+        "verbose": false,
+        "allow_writing_files": false
+      }
+    },
+    {
+      "id": "F1",
+      "name": "TabPFN-2.5",
+      "package": "tabpfn",
+      "requested_version": "8.0.8",
+      "estimator": "tabpfn.TabPFNClassifier",
+      "preprocessing_adapter": "tabpfn_native",
+      "checkpoint": {
+        "filename": "tabpfn-v2.5-classifier-v2.5_default-2.ckpt",
+        "size_bytes": 42929867,
+        "sha256": "2d0fbd257a5a274f2a219836d5a68e9c27224845936b4685d85dd42e2b8092aa",
+        "bundled": false,
+        "required_for_full_run": true,
+        "source": {
+          "provider": "huggingface_hub",
+          "repo_id": "Prior-Labs/tabpfn_2_5",
+          "revision": "main",
+          "url": "https://huggingface.co/Prior-Labs/tabpfn_2_5",
+          "automatic_download": true,
+          "provider_terms_may_require_acceptance": true
+        }
+      },
+      "overrides": {
+        "random_state": "model_seed",
+        "ignore_pretraining_limits": true
+      },
+      "support_cap": 50000,
+      "support_subsample": "train-only deterministic stratified",
+      "fine_tuning": false
+    },
+    {
+      "id": "F2",
+      "name": "TabICLv2",
+      "package": "tabicl",
+      "requested_version": "2.1.1",
+      "estimator": "tabicl.TabICLClassifier",
+      "preprocessing_adapter": "tabicl_native",
+      "checkpoint": {
+        "filename": "tabicl-classifier-v2-20260212.ckpt",
+        "size_bytes": 110368038,
+        "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+        "bundled": false,
+        "required_for_full_run": true,
+        "source": {
+          "provider": "huggingface_hub",
+          "repo_id": "jingang/TabICL",
+          "revision": "main",
+          "url": "https://huggingface.co/jingang/TabICL",
+          "automatic_download": true,
+          "provider_terms_may_require_acceptance": false
+        }
+      },
+      "overrides": {
+        "n_estimators": 8,
+        "random_state": "model_seed"
+      },
+      "support_cap": 50000,
+      "support_subsample": "train-only deterministic stratified",
+      "fine_tuning": false
+    }
+  ],
+  "preprocessing_adapters": {
+    "linear_sparse": {
+      "numeric": "training-mean imputation + standardization",
+      "categorical": "train-most-frequent imputation + one-hot (unseen levels ignored)",
+      "feature_fit_scope": "train only"
+    },
+    "tree_encoded": {
+      "numeric": "training-mean imputation",
+      "categorical": "train-most-frequent imputation + ordinal encoding (unseen levels mapped to -1)",
+      "feature_fit_scope": "train only"
+    },
+    "dense_encoded": {
+      "base": "tree_encoded",
+      "conversion": "deterministic dense conversion",
+      "resource_failure": "explicit unsupported; no alternative subset"
+    },
+    "catboost_native": {
+      "numeric": "train-median imputation",
+      "categorical": "explicit missing/unseen string levels",
+      "feature_fit_scope": "train only"
+    },
+    "tabpfn_native": {
+      "input": "same frozen predictors and support rows",
+      "adapter": "official package-native preprocessing",
+      "no_extra_labels": true
+    },
+    "tabicl_native": {
+      "input": "same frozen predictors and support rows",
+      "adapter": "official package-native preprocessing",
+      "no_extra_labels": true
+    }
+  },
+  "cache_contract": {
+    "producer_key": [
+      "protocol_hash",
+      "task_fingerprint",
+      "split_hash",
+      "model_config_hash"
+    ],
+    "fit_predict_once_per": [
+      "task_id",
+      "split_id",
+      "model_id"
+    ],
+    "masking": "post-hoc from immutable predictions"
+  }
+}

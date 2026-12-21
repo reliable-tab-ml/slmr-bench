@@ -1,0 +1,21 @@
+% Appendix monitoring-to-action protocol. Public conceptual source.
+\begin{tikzpicture}[
+  node distance=2.6mm,
+  box/.style={draw,rounded corners=1.4pt,align=center,inner sep=2.2pt,
+              font=\scriptsize,minimum height=6.2mm,line width=0.35pt},
+  lab/.style={font=\scriptsize\itshape,align=center},
+  ar/.style={-{Latex[length=1.3mm]},line width=0.35pt}]
+\node[box] (tr) {Train\\$m_0$};
+\node[box,right=of tr] (val) {Valid.\\$\tau_0$};
+\node[box,right=of val,fill=black!5] (w1) {W1\\selective};
+\node[box,right=of w1,fill=black!5] (act) {action};
+\node[box,right=of act] (w2) {W2\\full ref.};
+\draw[ar] (tr) -- (val);
+\draw[ar] (val) -- (w1);
+\draw[ar] (w1) -- (act);
+\draw[ar] (act) -- (w2);
+\node[lab,below=1.4mm of w1,text width=20mm] {policy, budget,\\20 draws};
+\node[lab,below=1.4mm of act,text width=19mm] {none / thr. /\\model / both};
+\node[lab,below=1.4mm of w2,text width=17mm] {utility vs.\\no action};
+\end{tikzpicture}
+

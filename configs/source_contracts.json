@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "contract": "declared_filename_size_sha256",
+  "datasets": [
+    {
+      "task_id": "A01-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=161",
+      "files": [
+        {"filename": "uci_161_mammographic_mass.zip", "size_bytes": 4745, "sha256": "4c5158166aa7f1503e14d95be4c95fe66a734474f614441ede226314b93db6e7", "source_url": "https://archive.ics.uci.edu/static/public/161/mammographic+mass.zip"}
+      ]
+    },
+    {
+      "task_id": "A02-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=383",
+      "files": [
+        {"filename": "uci_383_cervical_cancer_risk_factors.zip", "size_bytes": 102221, "sha256": "d86f38fbb1f4c40c22c240127875d7a83a2f96238f7ed5a388e2277cfb79a742", "source_url": "https://archive.ics.uci.edu/static/public/383/cervical+cancer+risk+factors.zip"}
+      ]
+    },
+    {
+      "task_id": "A03-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=45",
+      "files": [
+        {"filename": "uci_45_heart_disease.zip", "size_bytes": 128894, "sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc", "source_url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip"}
+      ]
+    },
+    {
+      "task_id": "A04-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=522",
+      "files": [
+        {"filename": "uci_522_south_german_credit.zip", "size_bytes": 13130, "sha256": "0b40d40eb7321693d559e247a556f88a6cc8df8489c3cb2ae084db7592584551", "source_url": "https://archive.ics.uci.edu/static/public/522/south+german+credit.zip"}
+      ]
+    },
+    {
+      "task_id": "A05-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=222",
+      "files": [
+        {"filename": "uci_222_bank_marketing.zip", "size_bytes": 1023843, "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4", "source_url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip"}
+      ]
+    },
+    {
+      "task_id": "A06-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=350",
+      "files": [
+        {"filename": "uci_350_default_of_credit_card_clients.zip", "size_bytes": 5539494, "sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602", "source_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip"}
+      ]
+    },
+    {
+      "task_id": "M01-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=179",
+      "files": [
+        {"filename": "uci_179_secom.zip", "size_bytes": 1964989, "sha256": "eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e", "source_url": "https://archive.ics.uci.edu/static/public/179/secom.zip"}
+      ]
+    },
+    {
+      "task_id": "M02-T1",
+      "release_mode": "downloader_only",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=421",
+      "files": [
+        {"filename": "uci_421_aps_failure_at_scania_trucks.zip", "size_bytes": 56618034, "sha256": "5504d0402f54faaf97ac0ca085a621645763f5cfea2eb29c592b057d43d4db89", "source_url": "https://archive.ics.uci.edu/static/public/421/aps+failure+at+scania+trucks.zip"}
+      ]
+    },
+    {
+      "task_id": "M03-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=32",
+      "files": [
+        {"filename": "uci_32_cylinder_bands.zip", "size_bytes": 19720, "sha256": "1a7aeb11b3520dcb757d299a304e2fef4042352b633a1cedc3141cb7bfd04598", "source_url": "https://archive.ics.uci.edu/static/public/32/cylinder+bands.zip"}
+      ]
+    },
+    {
+      "task_id": "M04-T1",
+      "release_mode": "downloader_only",
+      "official_url": "https://www.openml.org/api/v1/json/data/45536",
+      "files": [
+        {"filename": "openml_45536_v1.arff", "size_bytes": 684675, "sha256": "dab12633ceb8ed43b6db68ef153a0ff66f40d8971a7873144383e85fa9017c23", "source_url": "https://openml.org/data/v1/download/22116504/Contaminant-detection-in-packaged-cocoa-hazelnut-spread-jars-using-Microwaves-Sensing-and-Machine-Learning-9.0GHz(Urbinati).arff"}
+      ]
+    },
+    {
+      "task_id": "M04-T2",
+      "release_mode": "downloader_only",
+      "official_url": "https://www.openml.org/api/v1/json/data/45537",
+      "files": [
+        {"filename": "openml_45537_v1.arff", "size_bytes": 688952, "sha256": "c5a3acc9884b25582742d66cf7f54434b6fb6d22008d3ccf92978f28b2ba7222", "source_url": "https://openml.org/data/v1/download/22116505/Contaminant-detection-in-packaged-cocoa-hazelnut-spread-jars-using-Microwaves-Sensing-and-Machine-Learning-9.5GHz(Urbinati).arff"}
+      ]
+    },
+    {
+      "task_id": "M04-T3",
+      "release_mode": "downloader_only",
+      "official_url": "https://www.openml.org/api/v1/json/data/45538",
+      "files": [
+        {"filename": "openml_45538_v1.arff", "size_bytes": 694124, "sha256": "94c81762411f8bf8580c88a2d9b212c8a64abc236b1ab234f9c77f828a1a24e7", "source_url": "https://openml.org/data/v1/download/22116506/Contaminant-detection-in-packaged-cocoa-hazelnut-spread-jars-using-Microwaves-Sensing-and-Machine-Learning-10.0GHz(Urbinati).arff"}
+      ]
+    },
+    {
+      "task_id": "M04-T4",
+      "release_mode": "downloader_only",
+      "official_url": "https://www.openml.org/api/v1/json/data/45539",
+      "files": [
+        {"filename": "openml_45539_v1.arff", "size_bytes": 691528, "sha256": "fed1792fc42acb41c85f79b3d52cd1665e0c1566fe5c20d459fdca0cb4975934", "source_url": "https://openml.org/data/v1/download/22116507/Contaminant-detection-in-packaged-cocoa-hazelnut-spread-jars-using-Microwaves-Sensing-and-Machine-Learning-10.5GHz(Urbinati).arff"}
+      ]
+    },
+    {
+      "task_id": "M04-T5",
+      "release_mode": "downloader_only",
+      "official_url": "https://www.openml.org/api/v1/json/data/45540",
+      "files": [
+        {"filename": "openml_45540_v1.arff", "size_bytes": 697625, "sha256": "e9352aac1598afa0c77d4ee432513fae6828fa1dbeb190a7505915f987292333", "source_url": "https://openml.org/data/v1/download/22116508/Contaminant-detection-in-packaged-cocoa-hazelnut-spread-jars-using-Microwaves-Sensing-and-Machine-Learning-11.0GHz(Urbinati).arff"}
+      ]
+    },
+    {
+      "task_id": "M05-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://data.mendeley.com/api/datasets-v2/datasets/rwh8kjzdch/zip?version=2",
+      "files": [
+        {"filename": "Resistance Spot Welding Insights A Dataset Integrating Process Parameters, Infrared, and Surface Imaging.zip", "size_bytes": 61407900, "sha256": "59736c48f8139e329ec00b64f539fdd6349af0b616233f584da59bde06191406", "source_url": "https://data.mendeley.com/api/datasets-v2/datasets/rwh8kjzdch/zip?version=2"}
+      ]
+    },
+    {
+      "task_id": "M06-T1",
+      "release_mode": "authenticated_downloader_only",
+      "official_url": "kaggle://competitions/bosch-production-line-performance",
+      "files": [
+        {"filename": "train_numeric.csv.zip", "size_bytes": 283091778, "sha256": "03147ce75f9bc8c402fa4df518b1fe37c6833f30491dcc7e01c847e35b6e24b8", "source_url": "manual://provider/train_numeric.csv.zip"},
+        {"filename": "train_categorical.csv.zip", "size_bytes": 18964425, "sha256": "a02ef93d98fb77edf5f7e417fbfa9a15088a8e6b051ace7a3e5b2326c0dd51ce", "source_url": "manual://provider/train_categorical.csv.zip"},
+        {"filename": "train_date.csv.zip", "size_bytes": 61622893, "sha256": "a9ebea04c935f40b2402ad9dcd354fbb39b235a6ad06e6b86924f29c715fd519", "source_url": "manual://provider/train_date.csv.zip"}
+      ]
+    },
+    {
+      "task_id": "M07-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=186",
+      "files": [
+        {"filename": "uci_186_wine_quality.zip", "size_bytes": 91353, "sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4", "source_url": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip"}
+      ]
+    },
+    {
+      "task_id": "M07-T2",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=186",
+      "files": [
+        {"filename": "uci_186_wine_quality.zip", "size_bytes": 91353, "sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4", "source_url": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip"}
+      ]
+    },
+    {
+      "task_id": "M08-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=963",
+      "files": [
+        {"filename": "uci_963_ur3_cobotops.zip", "size_bytes": 1767936, "sha256": "233334eeb5370e594ea621796ca2d693bd4980cc2bb24fa749b1b633a4993c8d", "source_url": "https://archive.ics.uci.edu/static/public/963/ur3+cobotops.zip"}
+      ]
+    },
+    {
+      "task_id": "M08-T2",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=963",
+      "files": [
+        {"filename": "uci_963_ur3_cobotops.zip", "size_bytes": 1767936, "sha256": "233334eeb5370e594ea621796ca2d693bd4980cc2bb24fa749b1b633a4993c8d", "source_url": "https://archive.ics.uci.edu/static/public/963/ur3+cobotops.zip"}
+      ]
+    },
+    {
+      "task_id": "M09-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=198",
+      "files": [
+        {"filename": "uci_198_steel_plates_faults.zip", "size_bytes": 100890, "sha256": "cb8eb9859198b63f053e443513036b401746fa517ef58bd17c846c6741c93919", "source_url": "https://archive.ics.uci.edu/static/public/198/steel+plates+faults.zip"}
+      ]
+    },
+    {
+      "task_id": "M10-T1",
+      "release_mode": "raw_or_downloader",
+      "official_url": "https://archive.ics.uci.edu/api/dataset?id=266",
+      "files": [
+        {"filename": "uci_266_seismic_bumps.zip", "size_bytes": 141803, "sha256": "0acf2dc3a5df784ec77d1b8bfc4f7754ca88d0278828ce0684e4b1f73e04c37b", "source_url": "https://archive.ics.uci.edu/static/public/266/seismic+bumps.zip"}
+      ]
+    }
+  ]
+}

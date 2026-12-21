@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1",
+  "normalization": {
+    "tables": "UTF-8 text with CRLF normalized to LF",
+    "figures": "Exact generator-source identity plus portable PDF structure checks; normalized reference byte hashes are diagnostic only"
+  },
+  "generator": {
+    "path": "scripts/make_assets.py",
+    "sha256": "ce66c3dcbbecf7676de7a2a6f5246af6677c95e5f0444c604309f76309fcd90c"
+  },
+  "tables": {
+    "headline_numbers.txt": "f1e2e22090ff2aa17a755c990bd73af2689773a8f7b9644a8a95db417f7eb441",
+    "tab_c5.tex": "eb379650f06e7b906fd6f9bb9bc6c5ef2f57cc83bdc720387b8a8c9c99156bb8",
+    "tab_datasets.tex": "4ed0bc12a216b935fa5f2b3ece5b9707d6f2529420efdf78e5fc2b07d4d19c7d",
+    "tab_dist_brier.tex": "c4f3536fa47ab241ad2f1837c344bf06fe176eb1e68091d362038cf14d7c6806",
+    "tab_dist_cost_utility_10.tex": "845342acded32540c70124ec45af76db9561c3ba83e01928dad7fd9d4e4118eb",
+    "tab_dist_recall.tex": "e25d204a2ea7db7303047c38ee9c555165b6d705b3d5dc9dc9a5bb8b0bd137d7",
+    "tab_e2e.tex": "c7233dbc51f2ae071acef2659a503aae16949fcb236ba0989fee3d223b3713e7",
+    "tab_generator.tex": "047f8651754c25018694fb9989ac6f9f2fca6ff43a0ffb76c46b36af0e4eafe9",
+    "tab_inference_headlines.tex": "99509dd9c975caa4c9b6445fa91413d3c2a973a345692c752f1f34d9ac5653ec",
+    "tab_model_coverage.tex": "b971a222fa81a0787ee890a16195163ef86db62903350f493a5f388b12fe767f",
+    "tab_realized_counts.tex": "9cfa67877ec1bee53602c49ccf4fa00d47973878d4f6279a53c71736f015b436",
+    "tab_rq1.tex": "0d228e8e1e95ab36553064bd4bdabfffd17613077191e4feebdce3f7e616fe51",
+    "tab_rq1_metrics.tex": "50bade2ebd420ada203dbc1b2a65197c05c39f35697fc627886944471e5481c8",
+    "tab_rq2.tex": "920d0921b7dd222d8b61d21983a2141f856b1657bae8f79cdd700d34db27c092",
+    "tab_rq2_cost.tex": "f46f03eaa9bf071610b115f3cf3b6e8dea1ef777c316a4409153ff80ead819ff",
+    "tab_rq3.tex": "1d952918c633412df56c1684bd12f030533ca516a601488001b0513bf14bdd0f",
+    "tab_rq4_correction.tex": "876cf6520c2abaf3541402c550acfd6fb9374ddcc7e8fb9f456ec059b29e0923",
+    "tab_rq4_interval.tex": "28606433486c3b518dab97055967b35f96ce5c77fba486469f364ce29eac2a4a",
+    "tab_taskdoc.tex": "c790527ca3efb987dc2dafd7e7cc53dcc71cf67b53f53a4e31867588372c88e0"
+  },
+  "figures": {
+    "fig_e2e.pdf": {
+      "validation": "generator_source_and_pdf_structure",
+      "reference_normalized_sha256": "22ac60b90ab8fe6d86ae485f43d95cffc26c0279ea1428f593236bed629e372f"
+    },
+    "fig_rq1.pdf": {
+      "validation": "generator_source_and_pdf_structure",
+      "reference_normalized_sha256": "4dfab6f8021bc3be59ea9f0d887d36c727ee262cb95cdaf0704deb1b1cbbad60"
+    },
+    "fig_rq2.pdf": {
+      "validation": "generator_source_and_pdf_structure",
+      "reference_normalized_sha256": "b94da56a9951f388d3d9fec46877b622cd887c9d2c5134c995aac5188f72f469"
+    },
+    "fig_rq3.pdf": {
+      "validation": "generator_source_and_pdf_structure",
+      "reference_normalized_sha256": "d060223de5e15928fc4279c0f24af5ee3aa26bcc2727b66a6685538e652d6e81"
+    },
+    "fig_rq4.pdf": {
+      "validation": "generator_source_and_pdf_structure",
+      "reference_normalized_sha256": "b145673877bf8897ec3056e0e41a3ab691a116681c67ce5ce27b5ae66ba6d682"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+schema_version: "1.0"
+extension_id: EXT-HTRU2-ADABOOST-001
+namespace: extension
+seed: 12012026
+
+dataset:
+  task_id: EXT-HTRU2-T1
+  family_id: EXT-HTRU2
+  name: HTRU2 pulsar candidates
+  target_type: binary_classification
+  target_column: target
+  columns:
+    - profile_mean
+    - profile_stdev
+    - profile_kurtosis
+    - profile_skewness
+    - dm_mean
+    - dm_stdev
+    - dm_kurtosis
+    - dm_skewness
+    - target
+  allow_missing: false
+  expected:
+    rows: 17898
+    positive_rows: 1639
+    features: 8
+  split:
+    method: deterministic_repeated_stratified
+    train_fraction: 0.60
+    validation_fraction: 0.20
+    evaluation_fraction: 0.20
+    repeats: 1
+  source:
+    provider: UCI Machine Learning Repository
+    dataset_id: 372
+    doi: 10.24432/C5DK6R
+    license: CC BY 4.0
+    url: https://archive.ics.uci.edu/static/public/372/htru2.zip
+    filename: htru2.zip
+    archive_member: HTRU_2.csv
+    sha256: null
+
+models:
+  - id: EXT-CONTROL-LOGREG
+    name: Logistic regression control
+    estimator: sklearn.linear_model.LogisticRegression
+    preprocessing: linear_sparse
+    input_mode: train_from_scratch
+    new_model: false
+    parameters:
+      max_iter: 2000
+  - id: EXT-ADABOOST
+    name: AdaBoost extension
+    estimator: sklearn.ensemble.AdaBoostClassifier
+    preprocessing: tree_encoded
+    input_mode: train_from_scratch
+    new_model: true
+    parameters:
+      n_estimators: 75
+      learning_rate: 0.7
+
+policy_score_generator: EXT-CONTROL-LOGREG
+policies:
+  - id: EXT-P1-RANDOM
+    base_policy: P1
+    alpha: 1.0
+  - id: EXT-P2-RISK-A1P5
+    base_policy: P2
+    alpha: 1.5
+
+budgets:
+  - 0.15
+mask_repeats: 20
+cost_ratio: 3
+metrics:
+  - auprc
+  - recall
+  - brier

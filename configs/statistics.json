@@ -1,0 +1,202 @@
+{
+  "registry_version": "1.0",
+  "inference_unit": "dataset_family",
+  "aggregation_order": [
+    "mask",
+    "split",
+    "task",
+    "family",
+    "population"
+  ],
+  "populations": {
+    "benchmark_wide_primary": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10"
+    ],
+    "industrial_registered_subgroup": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10"
+    ],
+    "operational_anchor_descriptive": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05"
+    ],
+    "cross_domain_validation": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06"
+    ],
+    "inference_unit": "dataset_family",
+    "family_weighting": "equal after within-family task aggregation"
+  },
+  "bootstrap": {
+    "resamples": 5000,
+    "unit": "dataset_family",
+    "seed": "hash-derived per endpoint/population",
+    "interval": "percentile 95% unless otherwise registered"
+  },
+  "tests": {
+    "sign_flip": "exact enumeration when feasible, otherwise 5000 Monte Carlo",
+    "wilcoxon": "where defined",
+    "multiple_testing": "BH-FDR within four confirmatory endpoint families",
+    "p_values": "secondary to effect size and interval"
+  },
+  "small_n": {
+    "M01-M05": "descriptive only",
+    "M01-M10": "effect sizes, CIs, direction counts first",
+    "all_16": "benchmark-wide primary mechanism estimate",
+    "M06_between_split": "n=3 low-draw caveat"
+  },
+  "evaluability": {
+    "mask_min_complete": 16,
+    "mask_planned": 20,
+    "split_complete_fraction": 0.7,
+    "single_split_families": {
+      "M01": "SECOM chronological x1",
+      "M02": "APS official x1",
+      "M08": "UR3 chronological x1"
+    },
+    "split_dependent_endpoints": [
+      "between_split_variance",
+      "variance_ratio_with_between_split_component",
+      "winner_stability_across_splits"
+    ],
+    "split_dependent_eligible_sets": {
+      "benchmark_wide": {
+        "eligible_families": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M09",
+          "M10"
+        ],
+        "eligible_denominator": 13,
+        "target_complete": 13,
+        "headline_min_complete": 11,
+        "headline_min_fraction": 0.846154
+      },
+      "industrial": {
+        "eligible_families": [
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M09",
+          "M10"
+        ],
+        "eligible_denominator": 7,
+        "target_complete": 7,
+        "headline_min_complete": 6,
+        "headline_min_fraction": 0.857143
+      }
+    },
+    "single_split_family_rule": "For split-dependent endpoints only M01/M02/M08 are structural_not_evaluable, not failures.",
+    "within_mask_endpoint_floors": {
+      "benchmark_wide": {
+        "eligible_denominator": 16,
+        "target_complete": 16,
+        "headline_min_complete": 13,
+        "headline_min_fraction": 0.8125
+      },
+      "industrial": {
+        "eligible_denominator": 10,
+        "target_complete": 10,
+        "headline_min_complete": 8,
+        "headline_min_fraction": 0.8
+      },
+      "rationale": "Approximately 80% family coverage."
+    }
+  },
+  "near_tie": {
+    "primary": 0.005,
+    "sensitivity": [
+      0.01,
+      0.02
+    ]
+  },
+  "null_policy": "Preserve null, negative, invalid, harmful, and not_evaluable outcomes.",
+  "policy_generator_dependence": {
+    "primary_generator": "C1",
+    "primary_all_model_report": true,
+    "primary_leave_generator_out_models": [
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "F1",
+      "F2"
+    ],
+    "sensitivity_generator": "C5",
+    "sensitivity_leave_generator_out_models": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C6",
+      "C7",
+      "F1",
+      "F2"
+    ],
+    "budgets": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ]
+  },
+  "configuration_contract": {
+    "canonical_style": "nested_by_population",
+    "applies_to": [
+      "evaluability.within_mask_endpoint_floors",
+      "evaluability.split_dependent_eligible_sets"
+    ],
+    "required_population_fields": [
+      "eligible_denominator",
+      "target_complete",
+      "headline_min_complete",
+      "headline_min_fraction"
+    ]
+  }
+}

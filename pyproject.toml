@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slmr-bench"
+version = "1.7.0"
+description = "Reproducibility and extension artifact for selective-label monitoring benchmarks"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "numpy==2.5.0",
+  "pandas==3.0.3",
+  "pyarrow==24.0.0",
+  "PyYAML==6.0.3",
+  "scipy==1.18.0",
+]
+
+[project.optional-dependencies]
+classical = [
+  "scikit-learn==1.9.0",
+  "lightgbm==4.6.0",
+  "xgboost==3.3.0",
+  "catboost==1.2.10",
+]
+foundation = [
+  "tabpfn==8.0.8",
+  "tabicl==2.1.1",
+  "huggingface-hub==1.22.0",
+]
+data = [
+  "openpyxl==3.1.5",
+  "xlrd==2.0.2",
+]
+plots = ["matplotlib==3.11.1"]
+test = [
+  "scikit-learn==1.9.0",
+  "pyflakes==3.4.0",
+]
+
+[project.scripts]
+slmr-bench = "slmr_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,19 @@
+SLMR-Bench benchmark specification, original documentation, and reference results
+
+Copyright 2026 Jongkyun Oh and Wonbin Ahn.
+
+This material is licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0). It covers
+the benchmark specification, the original documentation, and the reference
+results under `reference/`.
+
+You are free to share and adapt the material for non-commercial purposes,
+provided that appropriate credit is given, a link to the license is supplied,
+and changes are indicated.
+
+Full license terms:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+This license does not apply to third-party datasets, model checkpoints, or
+software dependencies. Their respective licenses and provider terms control.
+

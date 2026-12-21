@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use SLMR-Bench, please cite this software and the accompanying manuscript."
+title: "SLMR-Bench"
+type: software
+version: 1.7.0
+date-released: 2026-12-20
+repository-code: "https://github.com/reliable-tab-ml/slmr-bench"
+license: Apache-2.0
+authors:
+  - family-names: Oh
+    given-names: Jongkyun
+  - family-names: Ahn
+    given-names: Wonbin
+preferred-citation:
+  type: conference-paper
+  title: "When Monitoring Labels Are Selective: SLMR-Bench for Measurement-to-Decision Reliability in Tabular ML"
+  authors:
+    - family-names: Oh
+      given-names: Jongkyun
+    - family-names: Ahn
+      given-names: Wonbin
+  collection-title: "Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1 (KDD '27)"
+  conference:
+    name: "33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '27)"
+    city: "San Jose"
+    region: "CA"
+    country: "US"
+    date-start: 2027-08-01
+    date-end: 2027-08-05
+  year: 2027
+  doi: "10.1145/3862868.3871589"

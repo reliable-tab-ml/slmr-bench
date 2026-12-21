@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "comparison_key": "result_id",
+  "exact": [
+    "result_id",
+    "schema",
+    "null_structure",
+    "finite_status",
+    "decision_labels",
+    "support_status",
+    "primary_or_secondary",
+    "analysis_tier",
+    "main_eligible",
+    "appendix_eligible"
+  ],
+  "numeric": {
+    "absolute": 1e-10,
+    "relative": 1e-8,
+    "reason": "Applies to the numeric columns that the comparisons with the submitted result rows check, except the integer columns that the final comparison lists as exact (draw index, cost ratio, observed-label counts and interval row counts); text and boolean columns (identifiers, statuses, eligibility and decision labels) and the null structure are exact."
+  }
+}

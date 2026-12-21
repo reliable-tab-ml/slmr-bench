@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "profiles": {
+    "quick": {
+      "description": "Reference-table integrity and paper-asset regeneration; no raw data or model checkpoints required.",
+      "requires": []
+    },
+    "representative_raw": {
+      "description": "Raw-to-partition verification for stratified, group-preserving, and chronological splitting.",
+      "task_ids": [
+        "A02-T1",
+        "M03-T1",
+        "M01-T1"
+      ],
+      "requires": [
+        "raw_datasets"
+      ]
+    },
+    "semi-full": {
+      "description": "One split per task across all nine models, policies, budgets, metrics, costs, and corrections.",
+      "task_ids": [
+        "M01-T1",
+        "M02-T1",
+        "M03-T1",
+        "M04-T1",
+        "M04-T2",
+        "M04-T3",
+        "M04-T4",
+        "M04-T5",
+        "M05-T1",
+        "M06-T1",
+        "M07-T1",
+        "M07-T2",
+        "M08-T1",
+        "M08-T2",
+        "M09-T1",
+        "M10-T1",
+        "A01-T1",
+        "A02-T1",
+        "A03-T1",
+        "A04-T1",
+        "A05-T1",
+        "A06-T1"
+      ],
+      "split_selection": "first",
+      "requires": [
+        "all_raw_datasets",
+        "both_foundation_checkpoints"
+      ],
+      "status": "external_inputs_required"
+    },
+    "full": {
+      "description": "All 177 task-split cells and all nine models, followed by the analyses of the main computation and the comparison with the submitted results.",
+      "task_split_cells": 177,
+      "model_cells": 1593,
+      "requires": [
+        "all_raw_datasets",
+        "both_foundation_checkpoints"
+      ],
+      "status": "external_inputs_required"
+    }
+  }
+}

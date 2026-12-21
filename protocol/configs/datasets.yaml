@@ -1,0 +1,575 @@
+data_release:
+  name: SLMR-DATA-v1.2
+  family_count: 16
+  task_count: 22
+  inference_unit: dataset_family
+  raw_payloads_in_protocol_package: false
+split_hierarchy:
+- level: S0
+  condition: valid official split
+  action: use official split
+- level: S1
+  condition: verified time order
+  action: chronological split
+- level: S2
+  condition: repeated entity/group key
+  action: group-preserving split
+- level: S3
+  condition: no S0-S2 structure
+  action: repeated stratified split
+default_seeds:
+- 101
+- 211
+- 307
+- 401
+- 503
+- 601
+- 701
+- 809
+- 907
+- 1009
+minimum_class_support:
+  validation_each_class: 10
+  evaluation_each_class: 20
+  failure_action: not_evaluable; do not replace seed
+tasks:
+- family_id: M01
+  task_id: M01-T1
+  name: SECOM
+  n: 1567
+  p: 590
+  pos: 104
+  neg: 1463
+  target: Pass/Fail
+  positive_class: fail(1)
+  role: industrial_primary
+  evidence: B
+  split:
+    level: S1
+    method: chronological
+    repeats: 1
+    fractions:
+      train: 0.5
+      validation: 0.25
+      evaluation: 0.25
+    order_key: parsed Time
+  release_mode: raw_or_downloader
+  fingerprint: 4ed538b4e14a786b5a5a81e06bc7386bd80850d563f666c7b86d3e21523f0c0d
+  exclude:
+  - Time
+  license: CC BY 4.0
+- family_id: M02
+  task_id: M02-T1
+  name: APS Failure at Scania Trucks
+  n: 76000
+  p: 170
+  pos: 1375
+  neg: 74625
+  target: class
+  positive_class: APS-caused failure
+  role: industrial_primary
+  evidence: B
+  split:
+    level: S0
+    method: official_test_evaluation
+    repeats: 1
+  release_mode: downloader_only
+  fingerprint: 9cec9a16f377f6fbf0f81219b7feac78b86d09b454bbf6ec2ab1cdc1dc059937
+  exclude: []
+  license: 'Dual notice: UCI page CC BY 4.0; embedded description GPL notice'
+  source_repository: UCI
+  source_id: '421'
+- family_id: M03
+  task_id: M03-T1
+  name: Cylinder Bands
+  n: 540
+  p: 34
+  pos: 228
+  neg: 312
+  target: band_type
+  positive_class: band
+  role: industrial_primary
+  evidence: B
+  split:
+    level: S2
+    method: repeated_stratified_group
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: 33f7395ba5248e37b4ca92413fc3787384bbb6eaa0f9c96234bf4de37e661a59
+  exclude:
+  - timestamp
+  - cylinder_number
+  - customer
+  - job_number
+  - press
+  license: CC BY 4.0
+- family_id: M04
+  task_id: M04-T1
+  name: Hazelnut 9.0 GHz
+  n: 2400
+  p: 30
+  pos: 1200
+  neg: 1200
+  target: class
+  positive_class: contaminated(1)
+  role: within_family_sensitivity
+  evidence: B
+  split:
+    level: S3
+    method: repeated_stratified_shared_family_assignment
+    repeats: 10
+    reference_task: M04-T4
+  release_mode: downloader_only
+  fingerprint: 28d66476645a35a4dd3dc33490ba4daaa559cd4d0171145ddebcaa0e0ee46f1d
+  exclude: []
+  license: CC BY-SA family, exact version unspecified
+  source_repository: OpenML
+  source_id: '45536'
+- family_id: M04
+  task_id: M04-T2
+  name: Hazelnut 9.5 GHz
+  n: 2400
+  p: 30
+  pos: 1200
+  neg: 1200
+  target: class
+  positive_class: contaminated(1)
+  role: within_family_sensitivity
+  evidence: B
+  split:
+    level: S3
+    method: repeated_stratified_shared_family_assignment
+    repeats: 10
+    reference_task: M04-T4
+  release_mode: downloader_only
+  fingerprint: 72479b065c2520ca5bba0924de5fa74fab9748db848baba1d015530792de8dbb
+  exclude: []
+  license: CC BY-SA family, exact version unspecified
+  source_repository: OpenML
+  source_id: '45537'
+- family_id: M04
+  task_id: M04-T3
+  name: Hazelnut 10.0 GHz
+  n: 2400
+  p: 30
+  pos: 1200
+  neg: 1200
+  target: class
+  positive_class: contaminated(1)
+  role: within_family_sensitivity
+  evidence: B
+  split:
+    level: S3
+    method: repeated_stratified_shared_family_assignment
+    repeats: 10
+    reference_task: M04-T4
+  release_mode: downloader_only
+  fingerprint: b07e907bef40cce59a3210c6b5f2835db9272cde5d94d8919fd1e8812be5249a
+  exclude: []
+  license: CC BY-SA family, exact version unspecified
+  source_repository: OpenML
+  source_id: '45538'
+- family_id: M04
+  task_id: M04-T4
+  name: Hazelnut 10.5 GHz
+  n: 2400
+  p: 30
+  pos: 1200
+  neg: 1200
+  target: class
+  positive_class: contaminated(1)
+  role: industrial_primary
+  evidence: B
+  split:
+    level: S3
+    method: repeated_stratified_shared_family_assignment
+    repeats: 10
+    reference_task: M04-T4
+  release_mode: downloader_only
+  fingerprint: 8208ff700172632e1126311551574042836c0b10bc718958900ff13c15c4a9b1
+  exclude: []
+  license: CC BY-SA family, exact version unspecified
+  source_repository: OpenML
+  source_id: '45539'
+- family_id: M04
+  task_id: M04-T5
+  name: Hazelnut 11.0 GHz
+  n: 2400
+  p: 30
+  pos: 1200
+  neg: 1200
+  target: class
+  positive_class: contaminated(1)
+  role: within_family_sensitivity
+  evidence: B
+  split:
+    level: S3
+    method: repeated_stratified_shared_family_assignment
+    repeats: 10
+    reference_task: M04-T4
+  release_mode: downloader_only
+  fingerprint: 3b968a1a3fb350732659d71aa794f5b2ab0b8036b04afdb2fe99c3d12274a0c1
+  exclude: []
+  license: CC BY-SA family, exact version unspecified
+  source_repository: OpenML
+  source_id: '45540'
+- family_id: M05
+  task_id: M05-T1
+  name: Resistance Spot Welding Insights
+  n: 495
+  p: 12
+  pos: 52
+  neg: 443
+  target: Category
+  positive_class: '{Bad, Explode}'
+  role: industrial_primary
+  evidence: A
+  split:
+    level: S3
+    method: repeated_stratified_unit
+    repeats: 10
+    fractions:
+      train: 0.4
+      validation: 0.2
+      evaluation: 0.4
+    low_positive_override: true
+  release_mode: raw_or_downloader
+  fingerprint: df91ba37b60fe1f0c5667dd3a1067c63b692522424d843785610bb076870f4be
+  exclude:
+  - Sample ID
+  - Category
+  - PullTest (N)
+  - NuggetDiameter (mm)
+  - n_readings
+  license: CC BY 4.0
+- family_id: M06
+  task_id: M06-T1
+  name: Bosch Production Line Performance
+  n: 1183747
+  p: 968
+  pos: 6879
+  neg: 1176868
+  target: Response
+  positive_class: internal failure(1)
+  role: industrial_primary_restricted
+  evidence: B
+  split:
+    level: S3
+    method: repeated_stratified_labeled_train
+    repeats: 3
+  release_mode: authenticated_downloader_only
+  fingerprint: 45c89fb42daaba6dfbdaa5d0042179effe873f4b42b1fda5622b5adf70950d54
+  exclude:
+  - Id
+  - Response
+  license: Kaggle Competition Terms
+- family_id: M07
+  task_id: M07-T1
+  name: Wine Quality - Red
+  n: 1599
+  p: 11
+  pos: 217
+  neg: 1382
+  target: quality>=7
+  positive_class: high quality(1)
+  role: industrial_primary
+  evidence: A
+  split:
+    level: S3
+    method: repeated_stratified_shared_seed_family
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: 06f813cf34fe9017ad0c0f792089be734c57aa4c79d3a418a1d71104a9dad329
+  exclude:
+  - quality
+  license: CC BY 4.0
+- family_id: M07
+  task_id: M07-T2
+  name: Wine Quality - White
+  n: 4898
+  p: 11
+  pos: 1060
+  neg: 3838
+  target: quality>=7
+  positive_class: high quality(1)
+  role: industrial_primary
+  evidence: A
+  split:
+    level: S3
+    method: repeated_stratified_shared_seed_family
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: f85bdb8c677e990f597df6980aec17fb74dfeb8b641a9cf6c166355611f8388a
+  exclude:
+  - quality
+  license: CC BY 4.0
+- family_id: M08
+  task_id: M08-T1
+  name: UR3 CobotOps - Protective Stop
+  n: 7355
+  p: 20
+  pos: 278
+  neg: 7077
+  target: Robot_ProtectiveStop
+  positive_class: stop(1)
+  role: industrial_primary
+  evidence: C
+  split:
+    level: S1
+    method: chronological
+    repeats: 1
+    fractions:
+      train: 0.6
+      validation: 0.2
+      evaluation: 0.2
+    order_key: Timestamp_then_raw_row_index
+  release_mode: raw_or_downloader
+  fingerprint: db02e4458e7395d467c427cf42500a9e00dbe0ec037b650f317319c7252b08a3
+  exclude:
+  - Num
+  - Timestamp
+  - Robot_ProtectiveStop
+  - grip_lost
+  license: CC BY 4.0
+- family_id: M08
+  task_id: M08-T2
+  name: UR3 CobotOps - Grip Lost
+  n: 7409
+  p: 20
+  pos: 243
+  neg: 7166
+  target: grip_lost
+  positive_class: True(1)
+  role: industrial_primary
+  evidence: C
+  split:
+    level: S1
+    method: chronological
+    repeats: 1
+    fractions:
+      train: 0.6
+      validation: 0.2
+      evaluation: 0.2
+    order_key: Timestamp_then_raw_row_index
+  release_mode: raw_or_downloader
+  fingerprint: 8159517adfd8cff3f1362af49a5411c531b268dd54eef84270b478d6037affdf
+  exclude:
+  - Num
+  - Timestamp
+  - Robot_ProtectiveStop
+  - grip_lost
+  license: CC BY 4.0
+- family_id: M09
+  task_id: M09-T1
+  name: Steel Plates Faults
+  n: 1941
+  p: 27
+  pos: 673
+  neg: 1268
+  target: Other_Faults
+  positive_class: other(1)
+  role: industrial_primary
+  evidence: C
+  split:
+    level: S3
+    method: repeated_stratified
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: 4e249590e8df3c57feab93444f5483fead1f8237b10240c20f9f8ba1cd4ff5c1
+  exclude:
+  - Pastry
+  - Z_Scratch
+  - K_Scatch
+  - Stains
+  - Dirtiness
+  - Bumps
+  - Other_Faults
+  license: CC BY 4.0
+- family_id: M10
+  task_id: M10-T1
+  name: Seismic Bumps
+  n: 2584
+  p: 18
+  pos: 170
+  neg: 2414
+  target: class
+  positive_class: next-shift hazard(1)
+  role: industrial_primary
+  evidence: C
+  split:
+    level: S3
+    method: repeated_stratified
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: 46f475e6ec1d1716ffbab76813d51737285d44b511e746c5a895a58de10cc3a9
+  exclude:
+  - class
+  license: CC BY 4.0
+- family_id: A01
+  task_id: A01-T1
+  name: Mammographic Mass
+  n: 961
+  p: 4
+  pos: 445
+  neg: 516
+  target: severity
+  positive_class: malignant(1)
+  role: cross_domain
+  evidence: A
+  split:
+    level: S3
+    method: repeated_stratified
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: e7f611e1d24dc4c61fa27259b5ec5019785bf8ec657ee94995f1ee5d78660dcf
+  exclude:
+  - BI-RADS
+  - severity
+  license: CC BY 4.0
+- family_id: A02
+  task_id: A02-T1
+  name: Cervical Cancer Risk Factors
+  n: 858
+  p: 28
+  pos: 55
+  neg: 803
+  target: Biopsy
+  positive_class: biopsy-positive(1)
+  role: cross_domain
+  evidence: A
+  split:
+    level: S3
+    method: repeated_stratified
+    repeats: 10
+    fractions:
+      train: 0.4
+      validation: 0.2
+      evaluation: 0.4
+    low_positive_override: true
+  release_mode: raw_or_downloader
+  fingerprint: 9c53f6086931a9364b9e348c7d81d4374643acf2a7665f4625c391a1d76f46ec
+  exclude:
+  - Hinselmann
+  - Schiller
+  - Citology
+  - Biopsy
+  - Dx
+  - Dx:Cancer
+  - Dx:CIN
+  - Dx:HPV
+  license: CC BY 4.0
+- family_id: A03
+  task_id: A03-T1
+  name: Heart Disease (Cleveland)
+  n: 303
+  p: 11
+  pos: 139
+  neg: 164
+  target: num>0
+  positive_class: disease(1)
+  role: cross_domain
+  evidence: A
+  split:
+    level: S3
+    method: repeated_stratified
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: 23a8e962a742ccc14a02d8a1c101d94c63b3b3d010e13a9706c80bc48919593d
+  exclude:
+  - ca
+  - thal
+  - num
+  license: CC BY 4.0
+- family_id: A04
+  task_id: A04-T1
+  name: South German Credit
+  n: 1000
+  p: 20
+  pos: 300
+  neg: 700
+  target: kredit
+  positive_class: bad credit(0)
+  role: cross_domain
+  evidence: B
+  split:
+    level: S3
+    method: repeated_stratified
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: 084f0df5290c504341b593bcb818e14e565680ba3c0e0395ee8f35bc1f0d3eee
+  exclude:
+  - kredit
+  license: CC BY 4.0
+- family_id: A05
+  task_id: A05-T1
+  name: Bank Marketing
+  n: 45211
+  p: 15
+  pos: 5289
+  neg: 39922
+  target: y
+  positive_class: subscription yes(1)
+  role: cross_domain
+  evidence: B
+  split:
+    level: S3
+    method: repeated_stratified
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: 10f47dba74b33ee86c2b33fcb6fca250b2fee75bd2d6f67de9efe81fd49313c4
+  exclude:
+  - duration
+  - y
+  license: CC BY 4.0
+- family_id: A06
+  task_id: A06-T1
+  name: Default of Credit Card Clients
+  n: 30000
+  p: 23
+  pos: 6636
+  neg: 23364
+  target: default payment next month
+  positive_class: default(1)
+  role: cross_domain
+  evidence: B
+  split:
+    level: S3
+    method: repeated_stratified
+    repeats: 10
+  release_mode: raw_or_downloader
+  fingerprint: 7e1acc65d6b8f57d076510f808a78d2c8e99cae644a1db8dc043a580fc60a20a
+  exclude:
+  - ID
+  - default payment next month
+  license: CC BY 4.0
+family_aggregation:
+  M04:
+    primary_tasks:
+    - M04-T4
+    sensitivity_tasks:
+    - M04-T1
+    - M04-T2
+    - M04-T3
+    - M04-T5
+    primary_aggregation: M04-T4 only
+  M07:
+    primary_tasks:
+    - M07-T1
+    - M07-T2
+    within_family_aggregation: unweighted mean after split aggregation
+  M08:
+    primary_tasks:
+    - M08-T1
+    - M08-T2
+    within_family_aggregation: unweighted mean after split aggregation
+  default: single task result equals family result
+duplicate_policy:
+  primary: retain source rows
+  cross_partition_audit: true
+  dedup_sensitivity_tasks:
+  - A01-T1
+  - A02-T1
+  - M06-T1
+  - M07-T1
+  - M07-T2
+  conflicting_x_groups: never collapse
